@@ -1,1 +1,1 @@
-# Rock-Paper-Scissors
+Created basic Rock Paper Scissors game with layout and controllers with events and DOM manipulation.
