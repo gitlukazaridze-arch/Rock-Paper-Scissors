@@ -4,77 +4,60 @@ function getComputerChoice(){
     return choiceArray[randomChoice];
 }
 
-function getHumanChoice(){
-    let notValid = true;
-    let humanChoice;
-    while (notValid){
-        humanChoice = prompt("Rock, Paper or Scissors");
-        if (humanChoice.toLowerCase() === "rock" || humanChoice.toLowerCase() === "paper" || humanChoice.toLowerCase() === "scissors"){
-            notValid = false;
-        }
-    }
-    return humanChoice.toLowerCase();
-}
 
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound(){
+function playRound(humanChoice){
     const r = "rock";
     const p = "paper";
     const s = "scissors";
-    const humanChoice = getHumanChoice();
     const computerChoice = getComputerChoice();
-    if (humanChoice === r && computerChoice === p){
-        console.log(`You Lose, ${r} doesn't beat ${p}`);
+    const yourImage = document.createElement("img");
+    const computerImage = document.createElement("img");
+    const yourDiv = document.querySelector(".yours");
+    const computerDiv = document.querySelector(".computers");
+    const myScore = document.querySelector("#myScore");
+    const pcScore = document.querySelector("#pcScore");
+    yourImage.src = `Images/${humanChoice}.png`;
+    computerImage.src = `Images/${computerChoice}.png`;
+    yourImage.alt = humanChoice;
+    computerImage.alt = computerChoice;
+    yourDiv.lastElementChild?.remove();
+    computerDiv.lastElementChild?.remove();
+    yourDiv.append(yourImage);
+    computerDiv.append(computerImage);
+    const hr = humanChoice === r;
+    const hp = humanChoice === p;
+    const hs = humanChoice === s;
+    const cr = computerChoice === r;
+    const cp = computerChoice === p;
+    const cs = computerChoice === s;
+    if (hr && cp || hp && cs || hs && cr){
+        result.textContent = `You Lose, ${humanChoice} doesn't beat ${computerChoice}`;
         computerScore++;
-        return
-    }else if (humanChoice === r && computerChoice === r){
-        console.log(`TIE`);
-        return
-    }
-    else if (humanChoice === r && computerChoice === s){
-        console.log(`You Win, ${r} beats ${s}`);
+    }else if (hr && cr || hp && cp || hs && cs){
+        result.textContent = `TIE`;
+    }else{
+        result.textContent = `You Win, ${humanChoice} beats ${computerChoice}`;
         humanScore++;
-        return
     }
-    else if (humanChoice === p && computerChoice === p){
-        console.log(`TIE`);
-        return
-    }
-    else if (humanChoice === p && computerChoice === r){
-        console.log(`You Win, ${p} beats ${r}`);
-        humanScore++;
-        return
-    }else if (humanChoice === p && computerChoice === s){
-        console.log(`You Lose, ${p} doesn't beat ${s}`);
-        computerScore++;
-        return
-    }else if (humanChoice === s && computerChoice === p){
-        console.log(`You Win, ${s} beats ${p}`);
-        humanScore++;
-        return
-    }else if (humanChoice === s && computerChoice === r){
-        console.log(`You Lose, ${s} doesn't beat ${r}`);
-        computerScore++;
-        return
-    }else if (humanChoice === s && computerChoice === s){
-        console.log(`TIE`);
-        return
+    myScore.textContent = `Your Score: ${humanScore}`;
+    pcScore.textContent = `Computer Score: ${computerScore}`;
+    if (humanScore === 5){
+        result.textContent = "YOU WON THE GAME!"
+        humanScore = 0;
+    }else if (computerScore === 5){
+        result.textContent = "YOU LOST THE GAME!"
+        computerScore = 0;
     }
 }
 
-function playGame(){
-    for (let i = 0; i < 5; i++){
-        playRound()
-    }
-    if (humanScore > computerScore){
-        console.log("You WIN the game!");
-    }else if (humanScore < computerScore){
-        console.log("You LOSE the game!");
-    }else{
-        console.log("You TIE the game!");
-    }
-    humanScore = 0;
-    computerScore = 0;
-}
+const buttons = document.querySelectorAll(".choices");
+const result = document.querySelector(".result");
+buttons.forEach(button => {
+    button.addEventListener("click", function(e){
+        const humanChoice = e.target.id;
+        playRound(humanChoice);
+    })
+})
